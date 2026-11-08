@@ -29,7 +29,7 @@ function setFold(view: EditorView, prefix: boolean, fold: boolean) {
 			else if (!item.folded) blocked = true;
 		}
 	}
-	if (blocked && !effects.length) new Notice('Unable to fold because folding is disabled. Please enable "Fold indent" in Obsidian settings.');
+	if (blocked && !effects.length) new Notice('Unable to fold: turn on fold indent in the editor settings.');
 	if (effects.length) view.dispatch({ effects });
 }
 

@@ -48,9 +48,11 @@ body.listwise-list-lines-on .markdown-source-view.mod-cm6 .cm-hmd-list-indent .c
 }
 
 /* Drag and drop. */
+/* ^ The never-matching :is() branch lifts specificity above Obsidian's link, tag and fold-icon
+   cursors (three classes were not enough), instead of !important. */
 body.listwise-dragging,
-body.listwise-dragging * {
-	cursor: grabbing !important;
+body.listwise-dragging :is(*, .listwise-dragging.listwise-dragging.listwise-dragging.listwise-dragging) {
+	cursor: grabbing;
 	user-select: none;
 }
 
